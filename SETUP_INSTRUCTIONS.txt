@@ -1,0 +1,321 @@
+# SETUP INSTRUCTIONS - InterviewAI Coach
+
+This file contains step-by-step instructions to set up the project on your laptop.
+
+## WHAT YOU HAVE
+
+You have a complete project structure with:
+✅ All folders organized properly
+✅ Key configuration files (package.json, requirements.txt, etc.)
+✅ Main application files (App.tsx, main.py)  
+✅ Detailed comments explaining what each file should contain
+✅ Complete documentation (PROJECT_STRUCTURE.md, README.md)
+
+## WHAT YOU NEED TO DO
+
+Follow these steps to get the project running:
+
+---
+
+## STEP 1: INSTALL PREREQUISITES
+
+### Install Node.js (for Frontend)
+1. Download from: https://nodejs.org/
+2. Install version 18 or higher
+3. Verify: `node --version` and `npm --version`
+
+### Install Python (for Backend)
+1. Download from: https://python.org/
+2. Install version 3.10 or higher
+3. Verify: `python --version` or `python3 --version`
+
+### Install MongoDB (Database)
+**Option A: Local Installation**
+1. Download from: https://www.mongodb.com/try/download/community
+2. Install MongoDB Community Edition
+3. Start MongoDB service
+
+**Option B: Use MongoDB Atlas (Cloud - Recommended)**
+1. Create free account: https://www.mongodb.com/cloud/atlas
+2. Create free cluster
+3. Get connection string
+4. No local installation needed!
+
+### Install Git (Version Control)
+1. Download from: https://git-scm.com/
+2. Install and verify: `git --version`
+
+---
+
+## STEP 2: SETUP FRONTEND
+
+```bash
+# Navigate to frontend directory
+cd frontend/
+
+# Install all dependencies
+npm install
+
+# This will install:
+# - React, TypeScript, React Router
+# - Tailwind CSS
+# - Axios for API calls
+# - Chart.js for graphs
+# - All other packages from package.json
+
+# Takes 2-5 minutes depending on internet speed
+```
+
+---
+
+## STEP 3: SETUP BACKEND
+
+```bash
+# Navigate to backend directory  
+cd backend/
+
+# Create virtual environment (recommended)
+python -m venv venv
+
+# Activate virtual environment
+# On Windows:
+venv\Scripts\activate
+# On Mac/Linux:
+source venv/bin/activate
+
+# Install all dependencies
+pip install -r requirements.txt --break-system-packages
+
+# This will install:
+# - FastAPI, Uvicorn
+# - MongoDB drivers
+# - AI libraries (Whisper, MediaPipe, DeepFace)
+# - All other packages from requirements.txt
+
+# Takes 5-10 minutes
+```
+
+---
+
+## STEP 4: CONFIGURE ENVIRONMENT VARIABLES
+
+```bash
+# In project root directory
+# Copy the example environment file
+cp .env.example .env
+
+# Edit .env file and fill in:
+# 1. MongoDB connection string
+# 2. API keys (optional for development)
+# 3. Other settings
+
+# For development, you can use:
+# - Local Whisper (no API key needed)
+# - Gemini free tier (free API key)
+# - Local file storage (no S3 needed)
+```
+
+---
+
+## STEP 5: CREATE PLACEHOLDER FILES
+
+The zip contains folder structure and key files.
+You need to create the actual component and service files.
+
+### Frontend Files to Create:
+
+Based on PROJECT_STRUCTURE.md, create these files in `frontend/src/`:
+
+**Components** (in components/ folder):
+- Navbar.tsx
+- VideoRecorder.tsx  
+- QuestionDisplay.tsx
+- ScoreCard.tsx
+- (others as needed)
+
+**Pages** (in pages/ folder):
+- LandingPage.tsx
+- LoginPage.tsx
+- DashboardPage.tsx
+- InterviewSessionPage.tsx
+- ResultsPage.tsx
+- (others from App.tsx routes)
+
+**Services** (in services/ folder):
+- api.ts
+- authService.ts
+- interviewService.ts
+
+**Context** (in context/ folder):
+- AuthContext.tsx
+
+Each file has detailed comments in App.tsx showing what it should contain.
+
+### Backend Files to Create:
+
+Based on PROJECT_STRUCTURE.md, create these files in `backend/`:
+
+**Config** (in config/ folder):
+- settings.py (load environment variables)
+- database.py (MongoDB connection)
+
+**Routes** (in api/routes/ folder):
+- auth.py (login, signup endpoints)
+- interview.py (interview endpoints)
+- dashboard.py (dashboard endpoints)
+
+**Services** (in services/ai_analysis/ folder):
+- speech_analyzer.py
+- face_analyzer.py
+- emotion_analyzer.py  
+- answer_evaluator.py
+
+Each file should match the imports in main.py.
+
+---
+
+## STEP 6: RUN DEVELOPMENT SERVERS
+
+### Terminal 1 - Backend:
+```bash
+cd backend/
+source venv/bin/activate  # Activate virtual environment
+uvicorn main:app --reload
+
+# Server starts at: http://localhost:8000
+# API docs at: http://localhost:8000/api/docs
+```
+
+### Terminal 2 - Frontend:
+```bash
+cd frontend/
+npm start
+
+# Server starts at: http://localhost:3000
+# Opens automatically in browser
+```
+
+---
+
+## STEP 7: VERIFY SETUP
+
+1. Open browser to http://localhost:3000
+2. You should see React app running
+3. Check backend at http://localhost:8000
+4. Check API docs at http://localhost:8000/api/docs
+
+---
+
+## DEVELOPMENT WORKFLOW
+
+### Phase 1: Basic UI (Week 1-2)
+1. Create frontend components
+2. Build basic pages (Landing, Login, Dashboard)
+3. Setup routing in App.tsx
+4. Test navigation
+
+### Phase 2: Backend API (Week 3-4)
+1. Create database models
+2. Implement authentication (login/signup)
+3. Create interview endpoints
+4. Test with Postman or API docs
+
+### Phase 3: Video Recording (Week 5-6)
+1. Implement VideoRecorder component
+2. Test webcam access
+3. Upload video to backend
+4. Save to local storage (S3 later)
+
+### Phase 4: AI Integration (Week 7-10)
+1. Integrate Whisper for speech analysis
+2. Add MediaPipe for face detection
+3. Add DeepFace for emotions
+4. Add LLM for answer evaluation
+5. Test each component individually
+
+### Phase 5: Polish (Week 11-12)
+1. Create results page with charts
+2. Build dashboard with history
+3. Add progress tracking
+4. Fix bugs and improve UI
+
+---
+
+## TROUBLESHOOTING
+
+### "Module not found" errors:
+- Run `npm install` again in frontend/
+- Run `pip install -r requirements.txt` again in backend/
+- Check that you're in correct directory
+
+### MongoDB connection failed:
+- Check MongoDB is running: `mongod --version`
+- Verify connection string in .env
+- Use MongoDB Atlas if local doesn't work
+
+### Port already in use:
+- Frontend: Change port in package.json
+- Backend: Use different port: `uvicorn main:app --port 8001`
+
+### Python import errors:
+- Activate virtual environment
+- Install missing package: `pip install package-name`
+- Check Python version: must be 3.10+
+
+### Video recording not working:
+- Allow camera/microphone permissions in browser
+- Use HTTPS or localhost (required for camera access)
+- Test in Chrome (best WebRTC support)
+
+---
+
+## FOLDER STRUCTURE REMINDER
+
+```
+interviewai-coach/
+├── frontend/          # React app - run `npm start` here
+├── backend/           # FastAPI app - run `uvicorn main:app` here
+├── docs/              # Documentation
+├── scripts/           # Helper scripts
+├── .env               # Your environment variables (create from .env.example)
+├── .gitignore         # Git ignore rules
+└── README.md          # Project overview
+```
+
+---
+
+## NEXT STEPS
+
+1. Read PROJECT_STRUCTURE.md to understand all files
+2. Read README.md for project overview
+3. Create the missing component/service files
+4. Start with frontend basic UI
+5. Then add backend endpoints
+6. Finally integrate AI features
+
+---
+
+## GETTING HELP
+
+- Check comments in each file
+- Read PROJECT_STRUCTURE.md for file descriptions
+- Check API documentation at /api/docs
+- Review main.py and App.tsx for structure
+
+---
+
+## IMPORTANT NOTES
+
+✅ All configuration files are ready (package.json, requirements.txt, etc.)
+✅ Main application structure is set up (App.tsx, main.py)
+✅ Detailed comments explain what each file should do
+✅ You can start development immediately
+
+⚠️ You need to create the actual component implementations
+⚠️ Follow the structure defined in PROJECT_STRUCTURE.md
+⚠️ Start simple, add features incrementally
+⚠️ Test each feature before moving to next
+
+---
+
+Good luck with your project! 🚀

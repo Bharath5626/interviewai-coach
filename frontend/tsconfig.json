@@ -1,0 +1,123 @@
+{
+  /* ============================================
+   * TypeScript Configuration for Frontend
+   * ============================================
+   * This file configures how TypeScript compiles your code
+   * It enforces type safety and defines compiler options
+   * ============================================
+   */
+  
+  "compilerOptions": {
+    /* Language and Environment */
+    "target": "ES2020",
+    /* Specify ECMAScript target version - ES2020 has good browser support */
+    
+    "lib": ["DOM", "DOM.Iterable", "ES2020"],
+    /* Specify library files to include - DOM for browser APIs */
+    
+    "jsx": "react-jsx",
+    /* JSX code generation for React 17+ (no need to import React in every file) */
+    
+    /* Modules */
+    "module": "ESNext",
+    /* Use latest JavaScript module system */
+    
+    "moduleResolution": "node",
+    /* Use Node.js-style module resolution */
+    
+    "resolveJsonModule": true,
+    /* Allow importing JSON files as modules */
+    
+    "baseUrl": "src",
+    /* Base directory for resolving non-relative module names */
+    
+    "paths": {
+      "@components/*": ["components/*"],
+      "@pages/*": ["pages/*"],
+      "@services/*": ["services/*"],
+      "@utils/*": ["utils/*"],
+      "@hooks/*": ["hooks/*"],
+      "@context/*": ["context/*"],
+      "@types/*": ["types/*"]
+    },
+    /* Path aliases for cleaner imports - e.g., import Button from '@components/Button' */
+    
+    /* Type Checking */
+    "strict": true,
+    /* Enable all strict type-checking options */
+    
+    "noImplicitAny": true,
+    /* Error on expressions and declarations with an implied 'any' type */
+    
+    "strictNullChecks": true,
+    /* Check for null and undefined properly */
+    
+    "strictFunctionTypes": true,
+    /* Check function types strictly */
+    
+    "strictBindCallApply": true,
+    /* Check that 'bind', 'call', and 'apply' are called correctly */
+    
+    "noUnusedLocals": false,
+    /* Report errors on unused local variables */
+    
+    "noUnusedParameters": false,
+    /* Report errors on unused function parameters */
+    
+    "noImplicitReturns": true,
+    /* Report error when not all code paths in function return a value */
+    
+    "noFallthroughCasesInSwitch": true,
+    /* Report errors for fallthrough cases in switch statements */
+    
+    /* Emit */
+    "declaration": true,
+    /* Generate .d.ts files for type definitions */
+    
+    "sourceMap": true,
+    /* Generate source maps for debugging */
+    
+    "removeComments": true,
+    /* Remove comments in output JavaScript */
+    
+    "noEmit": true,
+    /* Don't emit output (React Scripts handles compilation) */
+    
+    /* Interop Constraints */
+    "esModuleInterop": true,
+    /* Emit additional JavaScript to ease support for importing CommonJS modules */
+    
+    "allowSyntheticDefaultImports": true,
+    /* Allow default imports from modules with no default export */
+    
+    "forceConsistentCasingInFileNames": true,
+    /* Ensure file names have consistent casing */
+    
+    "isolatedModules": true,
+    /* Ensure each file can be safely transpiled independently */
+    
+    "skipLibCheck": true,
+    /* Skip type checking of declaration files (.d.ts) */
+    
+    /* Advanced */
+    "allowJs": true,
+    /* Allow JavaScript files to be compiled */
+    
+    "incremental": true
+    /* Enable incremental compilation for faster rebuilds */
+  },
+  
+  "include": [
+    "src/**/*"
+  ],
+  /* Include all TypeScript files in src/ directory */
+  
+  "exclude": [
+    "node_modules",
+    "build",
+    "dist",
+    "**/*.spec.ts",
+    "**/*.test.ts"
+  ]
+  /* Exclude these directories and test files from compilation */
+}
