@@ -129,8 +129,6 @@ interviewai-coach/
 ## License
 MIT License - Educational Project
 
-## Contributors
-[Your Name] - B.Tech Information Technology Final Year Project
 
 ## Contact
-[Your Email]
+Bharathsiva453@gmail.com
